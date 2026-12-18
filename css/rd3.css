@@ -1,0 +1,191 @@
+/* Квадро93 · редизайн 3 — стиль магазина (kv3) поверх theme=1
+   Тёмный только первый экран, дальше светлые «бумажные» секции, красный акцент,
+   широкий гротеск RFDewiExpanded в заголовках, моно-кикеры, компактные карточки 4 в ряд. */
+:root{
+  --r3-ink:#121212;--r3-ink2:#1b1b1b;--r3-ink3:#262626;
+  --r3-paper:#f2efe9;--r3-paper2:#e8e3da;--r3-card:#fff;--r3-pline:#d9d2c6;
+  --r3-red:#bc2222;--r3-red2:#d42b2b;--r3-mute:#8a867f;--r3-text:#1c1b19;--r3-text2:#5c5850;
+  --r3-fd:'Russo One','RFDewiExpanded',Impact,sans-serif;
+  --r3-fw:'RFDewiExpanded','RFDewi',Arial,sans-serif;
+  --r3-fb:'RFDewi',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --r3-fm:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r3-ease:cubic-bezier(.2,.7,.2,1);--r3-head:68px;--r3-wrap:1240px;
+  --r3-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.rd3{scroll-behavior:smooth;scroll-padding-top:110px}
+html.rd3,html.rd3 body{background:var(--r3-paper)!important;color:var(--r3-text);font-family:var(--r3-fb);overflow-x:clip}
+html.rd3 body{-webkit-font-smoothing:antialiased}
+html.rd3 ::selection{background:var(--r3-red);color:#fff}
+html.rd3 .rd-variant{display:none!important}
+
+/* ── бегущая строка сверху ── */
+.r3-ticker{position:relative;z-index:60;background:var(--r3-red);color:#fff;height:26px;overflow:hidden;font:700 10.5px/26px var(--r3-fm);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.r3-ticker__track{display:inline-flex;gap:28px;padding-left:28px;animation:r3-mq 38s linear infinite}
+.r3-ticker__track span::after{content:"/";margin-left:28px;opacity:.55}
+@keyframes r3-mq{to{transform:translateX(-50%)}}
+
+/* ── шапка ── */
+html.rd3 .site-header{position:sticky!important;top:0!important;z-index:50!important;background:rgba(18,18,18,.92)!important;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(242,239,233,.1);box-shadow:none!important;height:auto!important;transform:none!important}
+html.rd3 .site-header__wrapper{max-width:var(--r3-wrap);margin:0 auto;min-height:var(--r3-head);padding:0 20px!important;display:flex!important;align-items:center;gap:22px}
+html.rd3 .site-header__logo img{height:38px!important;width:auto}
+html.rd3 .site-header__menu{flex:1;display:none}
+@media (min-width:1200px){html.rd3 .site-header__menu{display:block!important}}
+html.rd3 .menu--main{display:flex!important;gap:2px;align-items:center;margin:0;padding:0}
+html.rd3 .menu--main>.menu__item>.menu__link{font:600 11.5px/1 var(--r3-fw)!important;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,239,233,.78)!important;padding:10px 10px!important;border-radius:8px;background:none;border:0;transition:color .2s,background .2s;white-space:nowrap}
+html.rd3 .menu--main>.menu__item>.menu__link:hover{color:#fff!important;background:rgba(242,239,233,.08)}
+html.rd3 .menu__dropdown{background:var(--r3-ink2)!important;border:1px solid rgba(242,239,233,.12)!important;border-radius:12px!important;padding:8px!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+html.rd3 .menu__dropdown a{color:rgba(242,239,233,.85)!important;font:500 14px var(--r3-fb)!important;border-radius:8px;padding:9px 12px!important;display:block}
+html.rd3 .menu__dropdown a:hover{background:rgba(242,239,233,.08);color:#fff!important}
+html.rd3 .site-header__contacts{display:none!important}
+html.rd3 .site-header__hisun:empty{display:none}
+.r3-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.r3-ib{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(242,239,233,.16);color:#f2efe9;transition:background .2s,border-color .2s,transform .2s var(--r3-ease)}
+.r3-ib:hover{background:rgba(242,239,233,.08);border-color:rgba(242,239,233,.32);transform:translateY(-1px)}
+.r3-ib svg{width:17px;height:17px}
+.r3-cta{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;background:var(--r3-red);color:#fff!important;font:700 11.5px/1 var(--r3-fw);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s var(--r3-ease);white-space:nowrap}
+.r3-cta:hover{background:var(--r3-red2);transform:translateY(-1px)}
+html.rd3 .site-header__burger{margin-left:4px}
+html.rd3 .site-header__burger button{width:38px!important;height:38px!important;border-radius:10px!important;background:#f2efe9!important;display:grid!important;place-content:center;gap:4px;padding:0!important}
+html.rd3 .site-header__burger button span{width:16px!important;height:2px!important;background:var(--r3-ink)!important;margin:0!important;position:static!important;display:block}
+@media (max-width:760px){.r3-acts .r3-ib--tg,.r3-acts .r3-ib--max{display:none}.r3-cta span{display:none}.r3-cta{width:38px;padding:0;justify-content:center}html.rd3 .site-header__logo img{height:32px!important}}
+
+/* ── первый экран: тёмный, крупный широкий заголовок ── */
+html.rd3 .splash,html.rd3 .main-slider{background:var(--r3-ink)!important;position:relative}
+html.rd3 .main-slider::after{content:"";position:absolute;inset:0;background-image:var(--r3-grain);opacity:.18;mix-blend-mode:overlay;pointer-events:none;z-index:3}
+html.rd3 .main-slider .swiper-slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.55) 48%,rgba(18,18,18,.15) 100%),linear-gradient(0deg,rgba(18,18,18,.9) 0%,transparent 40%)}
+html.rd3 .main-slider__content{z-index:4!important;max-width:var(--r3-wrap)!important;margin:0 auto;left:0;right:0;padding:0 20px!important}
+html.rd3 .main-slider__title{font:400 clamp(44px,7vw,104px)/.92 var(--r3-fd)!important;text-transform:uppercase;letter-spacing:-.01em;color:#fff!important;max-width:11ch;text-wrap:balance}
+html.rd3 .main-slider__title .rd-acc{color:var(--r3-red2)}
+html.rd3 .main-slider__fields{font:600 11px/1.4 var(--r3-fm)!important;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,239,233,.7)!important}
+html.rd3 .main-slider__link{height:48px;display:inline-flex!important;align-items:center;padding:0 22px!important;border-radius:10px!important;font:700 12px/1 var(--r3-fw)!important;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(242,239,233,.24)!important;background:rgba(242,239,233,.04)!important;color:#fff!important;transition:background .2s,transform .2s var(--r3-ease)}
+html.rd3 .main-slider__link:first-child{background:var(--r3-red)!important;border-color:var(--r3-red)!important}
+html.rd3 .main-slider__link:hover{transform:translateY(-2px)}
+html.rd3 .main-slider__link:first-child:hover{background:var(--r3-red2)!important}
+html.rd3 .swiper-button-prev,html.rd3 .swiper-button-next{border-radius:12px!important;border:1px solid rgba(242,239,233,.24)!important;background:rgba(18,18,18,.5)!important;backdrop-filter:blur(8px)}
+
+/* лента-марки после первого экрана */
+.r3-band{position:relative;z-index:5;background:var(--r3-ink);padding:26px 0 30px;overflow:hidden}
+.r3-band__row{display:flex;white-space:nowrap;transform:rotate(-2deg);margin:0 -40px;background:#f2efe9;color:var(--r3-ink);padding:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.r3-band__track{display:inline-flex;align-items:center;gap:30px;padding-right:30px;animation:r3-mq 34s linear infinite;font:400 clamp(26px,3.4vw,46px)/1 var(--r3-fd);text-transform:uppercase}
+.r3-band__track i{font-style:normal;color:var(--r3-red);font-size:.6em}
+.r3-band__track b:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.5px var(--r3-ink);font-weight:400}
+.r3-strip{background:var(--r3-ink2);color:rgba(242,239,233,.8);border-top:1px solid rgba(242,239,233,.08)}
+.r3-strip__in{max-width:var(--r3-wrap);margin:0 auto;padding:14px 20px;display:flex;gap:24px;align-items:center;justify-content:space-between;font:500 14px var(--r3-fb)}
+.r3-strip__in::before{content:"";width:3px;align-self:stretch;background:var(--r3-red);border-radius:2px;margin-right:-10px}
+.r3-strip__in span{flex:1}
+.r3-strip a{font:700 11px var(--r3-fm);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
+.r3-strip a:hover{color:var(--r3-red2)}
+
+/* ── светлые секции ── */
+html.rd3 .site-main,html.rd3 .page,html.rd3 main{background:var(--r3-paper)!important}
+html.rd3 .pages-slider,html.rd3 .page__grid,html.rd3 .wp-block-kvadro93-team,html.rd3 .wp-block-kvadro93-service,html.rd3 .wp-block-kvadro93-zip-text{max-width:var(--r3-wrap)!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px!important;padding-right:20px!important}
+html.rd3 h1:not(.h1-nvisible),html.rd3 h2,html.rd3 .pages-slider__title,html.rd3 .booking__title{font-family:var(--r3-fd)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:-.005em;color:var(--r3-text)}
+html.rd3 h2,html.rd3 .pages-slider__title{font-size:clamp(28px,3.4vw,46px)!important;line-height:1!important;margin-bottom:28px!important}
+html.rd3 h3{font-family:var(--r3-fw)!important;font-weight:700!important;letter-spacing:-.01em}
+.r3-kick{display:flex;align-items:center;gap:10px;font:700 11px/1 var(--r3-fm);letter-spacing:.14em;text-transform:uppercase;color:var(--r3-mute);margin:0 0 14px}
+.r3-kick b{color:var(--r3-red);font-weight:700}
+.r3-kick::after{content:"";flex:1;height:1px;background:var(--r3-pline)}
+html.rd3 .site-main>*{position:relative}
+html.rd3 .site-main a{transition:color .2s}
+
+/* ── карточки ── */
+html.rd3 .card{background:var(--r3-card)!important;border:1px solid var(--r3-pline)!important;border-radius:14px!important;overflow:hidden;box-shadow:none!important;transition:transform .35s var(--r3-ease),box-shadow .35s var(--r3-ease),border-color .35s}
+html.rd3 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,27,25,.12)!important;border-color:#c9c0b2!important}
+html.rd3 .card__image{overflow:hidden;background:var(--r3-paper2)}
+html.rd3 .card__image img{transition:transform .6s var(--r3-ease)}
+html.rd3 .card:hover .card__image img{transform:scale(1.05)}
+html.rd3 .card__title{font:700 15px/1.25 var(--r3-fw)!important;letter-spacing:-.01em;color:var(--r3-text)!important}
+html.rd3 .card__price,html.rd3 .price{font:700 13px var(--r3-fm)!important;color:var(--r3-red)!important;letter-spacing:.02em}
+html.rd3 .price .old,html.rd3 .old{color:var(--r3-mute)!important;text-decoration:line-through}
+html.rd3 .card__description{color:var(--r3-text2)!important;font-size:13.5px!important;line-height:1.5}
+html.rd3 .card__new{background:var(--r3-red)!important;font:700 10px var(--r3-fm)!important;letter-spacing:.1em;text-transform:uppercase;border-radius:6px!important}
+html.rd3 .card__more{font:700 11px var(--r3-fm)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--r3-text)!important}
+@media (min-width:1000px){html.rd3 .page__grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}}
+html.rd3 .pages-slider__grid .card{border-radius:16px!important}
+html.rd3 .pages-slider__grid .card__title{font:400 clamp(18px,1.6vw,24px)/1 var(--r3-fd)!important;text-transform:uppercase;color:#fff!important}
+html.rd3 .pages-slider__grid .card__price{color:#fff!important}
+
+/* команда, услуги */
+html.rd3 .worker__image{border-radius:14px!important;overflow:hidden;filter:grayscale(.15);transition:filter .4s}
+html.rd3 .worker__image:hover{filter:none}
+html.rd3 .worker__name{font:700 15px var(--r3-fw)!important}
+html.rd3 .worker__position{font:600 10.5px var(--r3-fm)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--r3-mute)!important}
+html.rd3 .wp-block-kvadro93-service-item{background:var(--r3-card);border:1px solid var(--r3-pline);border-radius:14px;overflow:hidden;transition:transform .35s var(--r3-ease),box-shadow .35s}
+html.rd3 .wp-block-kvadro93-service-item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,27,25,.1)}
+html.rd3 .wp-block-kvadro93-zip-text{background:var(--r3-card)!important;border:1px solid var(--r3-pline);border-radius:18px!important}
+
+/* ── кнопки и формы ── */
+html.rd3 .site-main button[type=submit],html.rd3 .booking__next,html.rd3 .btn,html.rd3 .button{border-radius:10px!important;font:700 12px/1 var(--r3-fw)!important;letter-spacing:.06em;text-transform:uppercase;background:var(--r3-red)!important;color:#fff!important;border:0!important;transition:background .2s,transform .2s var(--r3-ease)}
+html.rd3 .site-main button[type=submit]:hover,html.rd3 .booking__next:hover{background:var(--r3-red2)!important;transform:translateY(-1px)}
+html.rd3 .site-main input:not([type=checkbox]):not([type=radio]),html.rd3 .site-main textarea,html.rd3 .site-main select{border-radius:10px!important;border:1px solid var(--r3-pline)!important;background:#fff!important;font-family:var(--r3-fb)!important;transition:border-color .2s,box-shadow .2s}
+html.rd3 .site-main input:focus,html.rd3 .site-main textarea:focus{border-color:var(--r3-ink)!important;box-shadow:0 0 0 3px rgba(188,34,34,.12)!important;outline:0}
+html.rd3 .booking{background:var(--r3-ink)!important;position:relative}
+html.rd3 .booking::before{content:"";position:absolute;inset:0;background-image:var(--r3-grain);opacity:.12;pointer-events:none}
+html.rd3 .booking .booking__title{color:#fff}
+html.rd3 .booking__body{border-radius:18px!important}
+
+/* ── FAQ ── */
+.r3-faq{background:var(--r3-paper);padding:72px 0 40px}
+.r3-faq__in{max-width:var(--r3-wrap);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.r3-faq h2{margin:0!important}
+.r3-faq p.r3-faq__lead{color:var(--r3-text2);margin-top:16px;max-width:36ch;line-height:1.55}
+.r3-faq details{border-top:1px solid var(--r3-pline);padding:18px 0}
+.r3-faq details:last-child{border-bottom:1px solid var(--r3-pline)}
+.r3-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:700 16px/1.35 var(--r3-fw);color:var(--r3-text)}
+.r3-faq summary::-webkit-details-marker{display:none}
+.r3-faq summary::after{content:"+";font:400 26px/18px var(--r3-fb);color:var(--r3-red);transition:transform .3s var(--r3-ease)}
+.r3-faq details[open] summary::after{transform:rotate(45deg)}
+.r3-faq details p{margin:12px 0 0;color:var(--r3-text2);line-height:1.6;max-width:62ch}
+@media (max-width:860px){.r3-faq__in{grid-template-columns:1fr;gap:24px}}
+
+/* ── подвал ── */
+html.rd3 .site-footer{background:var(--r3-ink)!important;color:rgba(242,239,233,.72)!important;position:relative;border-top:3px solid var(--r3-red)}
+html.rd3 .site-footer::before{content:"";position:absolute;inset:0;background-image:var(--r3-grain);opacity:.1;pointer-events:none}
+html.rd3 .site-footer a{color:rgba(242,239,233,.82)!important;transition:color .2s}
+html.rd3 .site-footer a:hover{color:#fff!important}
+html.rd3 .site-footer .menu__link,html.rd3 .site-footer__widget a{font:500 14px var(--r3-fb)!important}
+.r3-bigword{font:400 clamp(60px,15vw,220px)/.8 var(--r3-fd);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(242,239,233,.16);text-align:center;padding:40px 10px 0;user-select:none;letter-spacing:-.02em;overflow:hidden;white-space:nowrap}
+
+/* ── мобильная панель действий ── */
+.r3-dock{display:none}
+@media (max-width:760px){
+  .r3-dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:6px;border-radius:16px;background:rgba(18,18,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.35);transform:translateY(130%);transition:transform .4s var(--r3-ease)}
+  .r3-dock.on{transform:none}
+  .r3-dock a{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font:700 11px var(--r3-fw);letter-spacing:.05em;text-transform:uppercase;background:rgba(242,239,233,.08)}
+  .r3-dock a.r3-dock__lead{background:var(--r3-red)}
+  html.rd3 body{padding-bottom:70px}
+  html.rd3 h2,html.rd3 .pages-slider__title{font-size:28px!important}
+}
+
+/* ── появление при скролле ── */
+.r3-rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--r3-ease),transform .7s var(--r3-ease)}
+.r3-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.r3-rv{opacity:1;transform:none;transition:none}.r3-ticker__track,.r3-band__track{animation:none}}
+@supports (view-transition-name:none){@view-transition{navigation:auto}}
+html.rd3 :focus-visible{outline:2px solid var(--r3-red);outline-offset:3px}
+/* существующие блоки «Вопросы и ответы» на страницах гида */
+html.rd3 .mfaq details{border-top:1px solid var(--r3-pline);padding:16px 0;background:none}
+html.rd3 .mfaq details:last-child{border-bottom:1px solid var(--r3-pline)}
+html.rd3 .mfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font:700 15.5px/1.35 var(--r3-fw);color:var(--r3-text)}
+html.rd3 .mfaq summary::-webkit-details-marker{display:none}
+html.rd3 .mfaq summary::after{content:"+";font:400 24px/18px var(--r3-fb);color:var(--r3-red);transition:transform .3s var(--r3-ease)}
+html.rd3 .mfaq details[open] summary::after{transform:rotate(45deg)}
+html.rd3 .mfaq details p{color:var(--r3-text2);line-height:1.6;margin:10px 0 0}
+.r3-faq__more{display:inline-block;margin-top:22px;font:700 11px var(--r3-fm);letter-spacing:.12em;text-transform:uppercase;color:var(--r3-red);text-decoration:none}
+@media (min-width:1200px){html.rd3 body .site-header .site-header__menu{display:block!important}}
+html.rd3 .site-header__wrapper{max-width:1400px!important}
+html.rd3 .wp-block-kvadro93-zip-text h2,html.rd3 .wp-block-kvadro93-zip-text .zip-text__title{color:var(--r3-text)!important;font-family:var(--r3-fd)!important;font-weight:400!important;-webkit-text-fill-color:currentColor}
+html.rd3 body .site-header,html.rd3.rd-scrolled body .site-header,html.rd3 body.rd-scrolled .site-header{background:rgba(18,18,18,.92)!important;background-image:none!important}
+html.rd3 body .site-header .menu--main>.menu__item>.menu__link{color:rgba(242,239,233,.8)!important;font:600 11px/1 var(--r3-fw)!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.r3-dock{display:none!important}
+@media (max-width:760px){
+  .r3-acts .r3-ib{display:none}
+  html.rd3 .main-slider__title{font-size:clamp(34px,10vw,44px)!important;max-width:100%!important;word-break:normal;overflow-wrap:anywhere}
+  html.rd3 .main-slider__content{padding:0 18px!important}
+  .r3-strip__in{font-size:13px}
+}
+html.rd3 body#body .site-header,html.rd3 body#body.rd-overlay .site-header{background:rgba(18,18,18,.92)!important;background-image:none!important}
+@media (max-width:760px){html.rd3 body#body .main-slider .main-slider__title{font-size:30px!important;line-height:1!important;width:100%!important}}
+@media (max-width:1399px){html.rd3 body .site-header .site-header__menu{display:none!important}}
+html.rd3 body .site-header .site-header__wrapper{width:100%!important;max-width:1400px!important;box-sizing:border-box!important;margin:0 auto!important}
+@media (max-width:1519px){html.rd3 body .site-header .site-header__menu{display:none!important}}
