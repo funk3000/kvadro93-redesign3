@@ -29,7 +29,7 @@
   var ic={tours:I.tours,tg:I.tg,max:I.max,menu:I.menu,call2:I.call};
   var bar=document.createElement('nav'); bar.className='rd-tabbar';
   var path=location.pathname.replace(P,'')||'/';
-  var items=[['tours',P+'/routes/','Экскурсии',path.indexOf('/routes')===0],['tg','https://t.me/Kvadro093','Telegram',false],
+  var items=[['tours',P+'/routes/','Экскурсии',path.indexOf('/routes')===0],['tg','https://t.me/kvadro93','Telegram',false],
     ['book','tel:+79892930093','Позвонить',false],['max','https://max.ru/u/f9LHodD0cOKVnJrbNaiBYKaSkGXD50Hrnkpy2an6lYyEIKZ19aJoTVMYNNI','MAX',false],['menu','#','Меню',false]];
   items.forEach(function(it){
     var a=document.createElement('a'); a.href=it[1];
@@ -55,7 +55,7 @@
   if(!h||!hero) return;
   var top=hero.getBoundingClientRect().top+window.scrollY;
   if(top>140) return; // баннер не в самом верху — оставляем сплошную шапку
-  b.classList.add('rd-overlay');
+  return; /* k3: шапка всегда сплошная, как в магазине */
   function upd(){ b.classList.toggle('rd-scrolled', window.scrollY>40); }
   upd(); window.addEventListener('scroll',upd,{passive:true});
   var bg=document.querySelector('#burger, .site-header__burger');
@@ -135,7 +135,7 @@ if(document.readyState==='complete') run(); else window.addEventListener('load',
   document.querySelectorAll('.page__grid.grid').forEach(function(g){
     var n=g.querySelectorAll(':scope>.card--news').length;
     if(n<2||n>16) return;
-    g.classList.add('rd-mosaic','rd-mosaic--'+Math.min(n,5));
+    return; /* k3: мозаика отключена — сетка по 4 из k3.css */
     if(n>5){var rem=(n-5)%4; if(rem){var cs=g.querySelectorAll(':scope>.card--news'); cs[cs.length-1].classList.add('rd-last-'+(5-rem));}}
   });
 })();
@@ -146,9 +146,9 @@ if(document.readyState==='complete') run(); else window.addEventListener('load',
     d.className='site-aside__max';
     d.innerHTML='<a href="https://max.ru/u/f9LHodD0cOKVnJrbNaiBYKaSkGXD50Hrnkpy2an6lYyEIKZ19aJoTVMYNNI" target="_blank" rel="nofollow"><span>MAX</span></a>';
   });
-  document.querySelectorAll('.site-aside__telegram a').forEach(function(a){a.href='https://t.me/Kvadro093';a.querySelector('span')&&(a.querySelector('span').textContent='Написать в Telegram');});
+  document.querySelectorAll('.site-aside__telegram a').forEach(function(a){a.href='https://t.me/kvadro93';a.querySelector('span')&&(a.querySelector('span').textContent='Написать в Telegram');});
   document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(a){
-    if(a.closest('.zip-text,p,li')) {a.href='https://t.me/Kvadro093';a.textContent='Telegram';}
+    if(a.closest('.zip-text,p,li')) {a.href='https://t.me/kvadro93';a.textContent='Telegram';}
     else a.style.display='none';
   });
 })();
@@ -241,8 +241,8 @@ if(document.readyState==='complete') run(); else window.addEventListener('load',
 // варианты дизайна: ?theme=1|2|3 (запоминается). r44: шрифты свои (fonts/*.woff2), без сторис-полосок
 (function(){
   var P='/kvadro93-redesign3';
-  var m=location.search.match(/[?&]theme=([123])/), t=m?m[1]:(localStorage.getItem('rdTheme')||'1');
-  if(m) localStorage.setItem('rdTheme',t);
+  var m=location.search.match(/[?&]theme=([123])/), t='1'; /* k3: вариант 1 зафиксирован */
+  try{localStorage.removeItem('rdTheme')}catch(e){}
   if(t==='1') document.documentElement.classList.add('rd-theme-1');
   if(t!=='1'){
     document.documentElement.classList.add('rd-theme-'+t);
@@ -251,7 +251,7 @@ if(document.readyState==='complete') run(); else window.addEventListener('load',
   // переключатель вариантов
   var sw=document.createElement('div');sw.className='rd-variant';
   sw.innerHTML='<span>Вариант</span>'+['1','2','3'].map(function(n){return '<a href="?theme='+n+'"'+(n===t?' class="on"':'')+'>'+n+'</a>'}).join('');
-  function addSw(){ if(!sw.parentNode) document.body.appendChild(sw); }
+  function addSw(){ /* k3: переключатель вариантов убран */ }
   if(document.body) addSw(); else document.addEventListener('DOMContentLoaded',addSw);
   if(t==='1') return;
   // баннер 2/3: метка + заголовок в 2 строки + подстрока (текст на фото, как promam.store)
@@ -307,7 +307,7 @@ if(document.readyState==='complete') run(); else window.addEventListener('load',
     var fa=document.querySelector('.site-footer .footer-address');
     if(fa&&!document.querySelector('.rd-fsoc')){
       var r=document.createElement('div'); r.className='rd-fsoc';
-      [['https://t.me/Kvadro093','tg','Telegram'],[MAXU,'max','MAX'],['https://vk.com/kvadrogelendzhik','vk','ВКонтакте'],['https://dzen.ru/parkkvadro93','dzen','Дзен']].forEach(function(x){
+      [['https://t.me/kvadro93','tg','Telegram'],[MAXU,'max','MAX'],['https://vk.com/kvadrogelendzhik','vk','ВКонтакте'],['https://dzen.ru/parkkvadro93','dzen','Дзен']].forEach(function(x){
         var a=document.createElement('a'); a.href=x[0]; a.target='_blank'; a.rel='nofollow noopener'; a.title=x[2]; a.setAttribute('aria-label',x[2]); a.className='rdb--'+x[1]; a.innerHTML=I[x[1]]; r.appendChild(a);
       });
       fa.parentNode.insertBefore(r,fa.nextSibling);
